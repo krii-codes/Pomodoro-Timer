@@ -1,0 +1,439 @@
+/* =====================
+           Variables & Base
+        ====================== */
+        :root {
+            --bg-color: #0A0A0A;
+            --card-bg: #1E1E2E;
+            --neon-green: #39FF14;
+            --cyan: #00FFFF;
+            --hot-pink: #FF3CAC;
+            --text-primary: #E0E0E0;
+            --text-secondary: #A0A0A0;
+            --spacing: 20px;
+            --radius: 10px;
+            --timer-size: 180px;
+            --timer-font-size: 3.5rem;
+            --timer-font-size-lg: 4.5rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: var(--spacing);
+        }
+
+        /* =====================
+           Timer Card & Layout
+        ====================== */
+        .timer-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-container {
+            text-align: center;
+            padding: var(--spacing);
+            width: 90vw;
+            max-width: 420px;
+            border: 2px solid var(--cyan);
+            border-radius: var(--radius);
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .timer-container h1 {
+            color: var(--neon-green);
+            font-size: 2rem;
+        }
+
+        .timer-container h2 {
+            color: var(--cyan);
+            font-size: 1.25rem;
+        }
+
+        /* =====================
+           Timer & Progress Ring
+        ====================== */
+        .timer-progress {
+            position: relative;
+            width: var(--timer-size);
+            height: var(--timer-size);
+            margin: 0 auto var(--spacing) auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #timer {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: var(--timer-font-size);
+            color: var(--hot-pink);
+            z-index: 2;
+        }
+        .progress-ring {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            transform: rotate(-90deg); /* Start from top */
+        }
+        .progress-ring__circle {
+            stroke: var(--neon-green);
+            stroke-width: 6;
+            fill: transparent;
+            transition: stroke-dashoffset 0.5s linear;
+            stroke-linecap: round;
+        }
+
+
+
+        /* =====================
+           Buttons
+        ====================== */
+        .buttons button {
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 5px;
+            padding: 10px 20px;
+            border: none;
+            transition: all 0.2s;
+        }
+        #start {
+            background-color: var(--neon-green);
+            color: var(--bg-color);
+        }
+        #pause,
+        #reset {
+            background-color: var(--cyan);
+            color: var(--bg-color);
+            opacity: 0.7;
+        }
+        .buttons button:hover:enabled,
+        .buttons button:focus:enabled {
+            transform: scale(1.05);
+            opacity: 1;
+            outline: 2px solid var(--neon-green);
+        }
+        .buttons button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        /* =====================
+           Back Button
+        ====================== */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--neon-green);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            z-index: 1000;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .back-btn:hover,
+        .back-btn:focus {
+            transform: scale(1.1);
+            outline: 2px solid var(--neon-green);
+        }
+        .back-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =====================
+           Responsive
+        ====================== */
+        @media (orientation: landscape) {
+            .timer-container {
+                width: 60vw;
+                max-width: 600px;
+            }
+            .timer-progress {
+                width: 240px;
+                height: 240px;
+            }
+            #timer {
+                font-size: var(--timer-font-size-lg);
+            }
+        }
+
+        /* Mobile Design Optimizations */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                min-height: 100vh;
+                justify-content: flex-start;
+                padding-top: 60px;
+            }
+
+            .timer-container {
+                width: 95vw;
+                max-width: 350px;
+                padding: 15px;
+                margin-top: 20px;
+            }
+
+            .timer-container h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            .timer-container h2 {
+                font-size: 1rem;
+                margin-bottom: 15px;
+            }
+
+            .timer-progress {
+                width: 140px;
+                height: 140px;
+                margin: 0 auto 15px auto;
+            }
+
+            #timer {
+                font-size: 2.5rem;
+            }
+
+            .buttons {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 8px;
+            }
+
+            .buttons button {
+                padding: 12px 16px;
+                font-size: 0.9rem;
+                margin: 2px;
+                min-width: 80px;
+            }
+
+            .back-btn {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2em;
+                top: 15px;
+                left: 15px;
+            }
+
+            #studybuddy-section {
+                margin-top: 80px;
+            }
+
+            #studybuddy-title {
+                font-size: 1.8em;
+                padding: 8px 16px;
+            }
+
+            /* Adjust modal for mobile */
+            .modal-dialog {
+                margin: 10px;
+            }
+
+            .modal-content {
+                padding: 10px;
+            }
+
+            .modal-body {
+                padding: 15px;
+            }
+
+            .modal-body input {
+                font-size: 16px; /* Prevents zoom on iOS */
+                padding: 12px;
+            }
+
+            .modal-footer {
+                padding: 10px;
+            }
+
+            .modal-footer button {
+                width: 100%;
+                padding: 12px;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+                padding-top: 50px;
+            }
+
+            .timer-container {
+                width: 98vw;
+                max-width: 320px;
+                padding: 12px;
+            }
+
+            .timer-container h1 {
+                font-size: 1.3rem;
+            }
+
+            .timer-container h2 {
+                font-size: 0.9rem;
+            }
+
+            .timer-progress {
+                width: 120px;
+                height: 120px;
+            }
+
+            #timer {
+                font-size: 2rem;
+            }
+
+            .buttons button {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+                min-width: 70px;
+            }
+
+            .back-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 1em;
+                top: 10px;
+                left: 10px;
+            }
+
+        }
+
+        @media (max-width: 360px) {
+            .timer-container {
+                width: 100vw;
+                max-width: 300px;
+                padding: 10px;
+            }
+
+            .timer-progress {
+                width: 100px;
+                height: 100px;
+            }
+
+            #timer {
+                font-size: 1.8rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .buttons button {
+                width: 120px;
+                margin: 3px 0;
+            }
+        }
+
+        /* Ensure proper touch targets */
+        @media (max-width: 768px) {
+            .buttons button,
+            .back-btn,
+            .modal-footer button {
+                min-height: 44px; /* iOS recommended touch target */
+            }
+        }
+
+        /* Prevent horizontal scroll on mobile */
+        @media (max-width: 768px) {
+            body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+            
+            .timer-container {
+                overflow: hidden;
+            }
+        }
+
+        /* =====================
+           Side Quotes
+        ====================== */
+        .side-quote {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            max-width: 250px;
+            padding: 20px;
+            background: rgba(30, 30, 46, 0.9);
+            border: 2px solid var(--cyan);
+            border-radius: var(--radius);
+            color: var(--text-primary);
+            font-style: italic;
+            font-size: 1.1rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 100;
+        }
+        .side-quote.show {
+            opacity: 1;
+        }
+
+        /* =====================
+           Side Animations
+        ====================== */
+        .floating-element {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.4;
+            font-size: 1.5rem;
+        }
+        .floating-element:nth-child(1) { color: var(--neon-green); }
+        .floating-element:nth-child(2) { color: var(--cyan); }
+        .floating-element:nth-child(3) { color: var(--hot-pink); }
+        .floating-element:nth-child(4) { color: var(--glow); }
+
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 40;
+            opacity: 0.6;
+        }
+
+
+
+        @media (max-width: 1200px) {
+            .side-quote,
+            .floating-element,
+            .particle,
+            .study-particle {
+                display: none;
+            }
+        }
