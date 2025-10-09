@@ -1,2 +1,9 @@
-# Pomodoro-Timer
-Basic pomodoro timer with multiple functionalities where user can decide its own favourable work and break timings. Also, it gives an alarm when the break finishes, it is a functional pomodoro timer which is also visually appealing, motivates you on the side,
+⏱️ Pomodoro Timer
+A sleek and functional Pomodoro Timer that helps you stay focused and productive.
+Set your own work and break durations, get alarm notifications when breaks end, and enjoy a visually appealing, motivational interface while you work.
+
+#✨ Features
+1. Customizable work and break timings
+2. Break-end alarm sound
+3. Minimal and motivating design
+4. Smooth, user-friendly interface
